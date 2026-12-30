@@ -217,7 +217,7 @@ export class Dav {
     return cleanTag(answer.headers['oc-etag'] ?? answer.headers.etag) || null;
   }
 
-  /** Never over something: throws 'changed' then, or when [tag] is not the version there. */
+  /** Never over something: throws 'changed' then, or when [tag] is not the version there. No [tag] for a folder: Nextcloud refuses any. */
   async move(from, to, { tag } = {}) {
     const url = this.url('move', from, { to });
     const target = `${this.base}/${names(to).map(encodeURIComponent).join('/')}`;

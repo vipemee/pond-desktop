@@ -89,7 +89,8 @@ export async function fakeCloud({ userId = 'alice', login = 'alice@example.org',
   function serve({ method, path, to, body, headers }, root) {
     const n = nodes.get(path);
     const tag = (h) => h?.replace(/^W\//, '').replace(/"/g, '');
-    if (headers['if-match'] && tag(headers['if-match']) !== n?.tag) return [412];
+    // As Nextcloud's WebDAV library (sabre/dav): the tag of a folder never matches.
+    if (headers['if-match'] && (n?.folder || tag(headers['if-match']) !== n?.tag)) return [412];
     if (method === 'GET' && n && !n.folder) {
       const own = { ETag: `"${n.tag}"`, 'OC-ETag': `"${n.tag}"` };
       return tag(headers['if-none-match']) === n.tag ? [304, own] : [200, own, n.data];
