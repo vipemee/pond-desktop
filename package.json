@@ -1,0 +1,41 @@
+{
+  "name": "pond-desktop",
+  "version": "0.1.0",
+  "description": "What the desktop programs of the Pond apps share: Murena sign-in and files, pairing with the phone, key storage, window.",
+  "homepage": "https://github.com/vipemee/pond-desktop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vipemee/pond-desktop.git"
+  },
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./dav": "./src/dav.mjs",
+    "./login": "./src/login.mjs",
+    "./secrets": "./src/secrets.mjs",
+    "./shell": "./src/shell.mjs",
+    "./files": "./src/files.mjs",
+    "./bytes": "./src/bytes.mjs",
+    "./x25519": "./src/x25519.mjs",
+    "./p256": "./src/p256.mjs",
+    "./hopmap-pairing": "./src/hopmap-pairing.mjs",
+    "./qr": "./src/qr.mjs",
+    "./texts": "./src/texts.mjs",
+    "./once": "./src/once.mjs",
+    "./testing": "./src/testing.mjs"
+  },
+  "files": [
+    "src/",
+    "vendor/"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
