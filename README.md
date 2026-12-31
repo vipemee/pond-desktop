@@ -12,7 +12,7 @@ At a fixed commit, by HTTPS, so that `npm ci` needs neither an SSH key nor an ac
 "dependencies": { "pond-desktop": "git+https://github.com/vipemee/pond-desktop.git#<commit>" }
 ```
 
-LilyPad Bridge 0.2.0-beta1 uses commit 5e2dfd7a15286153710e77c0f0408092fa18e5b0 (version 0.1.0, the parts below).
+LilyPad Bridge 0.2.0-beta1 uses commit 7a4da60e4c75608a6b0534f9f0b42817cd598b44 (version 0.1.0, the parts below).
 
 - **ES modules:** `import { Dav } from 'pond-desktop/dav'`.
 - **CommonJS** (the main process of HopMap Viewer): `const { Dav } = require('pond-desktop/dav')`. Node loads these modules at once, as none has a top-level `await`.
