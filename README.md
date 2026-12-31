@@ -26,7 +26,7 @@ LilyPad Bridge 0.2.0-beta1 uses commit 5e2dfd7a15286153710e77c0f0408092fa18e5b0 
 | `dav` | | `Dav`: `list`, `stat`, `get`, `put`, `move`, `mkdir`, `mkdirs`, `delete`, `owner`. `findAccount`, `serverUrl`, `request`, `DavError` |
 | `login` | | `signIn` (Login Flow v2 in the browser), or its steps `startLogin` and `pollLogin`; `revoke`, `sameDomain` |
 | `secrets` | | `secretFile(safeStorage, file)`: `read`, `write`, `clear`. `hasKeychain` |
-| `shell` | | `onlyOne`, `secureWindow`, `pageCalls`, `trusted`, `openInBrowser`, `startWithComputer` |
+| `shell` | | `onlyOne`, `secureWindow`, `pageOf`, `pageCalls`, `trusted`, `openInBrowser`, `startWithComputer` |
 | `files` | | `writeSafely`: whole or not at all |
 | `p256` | | `p256Private`, `p256Public`, `p256Shared` |
 | `x25519` | page | `x25519`, `x25519Public` |

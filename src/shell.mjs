@@ -2,6 +2,23 @@
 // depend on it: `import * as electron from 'electron'`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/**
+ * (address) => whether it is this [file], for isPage below. The paths are compared, not the addresses: Node and
+ * Chromium do not write the same ones, as for C:\Users\ALICE~1, where a portable .exe is often unpacked.
+ */
+export function pageOf(file) {
+  const plain = (p) => (process.platform === 'win32' ? path.resolve(p).toLowerCase() : path.resolve(p));
+  return (address) => {
+    try {
+      const url = new URL(address);
+      return url.protocol === 'file:' && plain(fileURLToPath(url)) === plain(file);
+    } catch {
+      return false;
+    }
+  };
+}
 
 /** False when the program runs already: it is then told, and this one is to end. */
 export function onlyOne(app, onAgain) {

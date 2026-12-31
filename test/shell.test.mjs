@@ -7,7 +7,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { writeSafely } from 'pond-desktop/files';
 import { hasKeychain, secretFile } from 'pond-desktop/secrets';
-import { openInBrowser, pageCalls, secureWindow, startWithComputer } from 'pond-desktop/shell';
+import { openInBrowser, pageCalls, pageOf, secureWindow, startWithComputer } from 'pond-desktop/shell';
 
 function folder(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pond-desktop-'));
@@ -135,4 +135,13 @@ test('started with the computer: the file that the user started, not where it ru
   assert.match(fs.readFileSync(path.join(config, 'autostart', 'lilypad.desktop'), 'utf8'), /^Exec="\/new" /m);
   linux('/new').set(false);
   assert.equal(linux('/new').get(), false);
+});
+
+test('the page is known by its path, however its address is written', () => {
+  const root = process.platform === 'win32' ? 'C:\\' : '/';
+  const file = path.join(root, 'Users', 'ALICE~1', 'é #1', 'index.html');
+  const start = process.platform === 'win32' ? 'file:///C:' : 'file://';
+  const isPage = pageOf(file);
+  for (const at of ['/Users/ALICE~1/%C3%A9%20%231/index.html', '/Users/ALICE%7E1/%C3%A9%20%231/index.html', '/Users/ALICE~1/%C3%A9%20%231/index.html#x']) assert.equal(isPage(start + at), true, at);
+  for (const at of [`${start}/Users/ALICE~1/%C3%A9%20%231/other.html`, `${start}/Users/ALICE~1/index.html`, 'https://example.org/index.html', 'file://host/Users/x', 'about:blank', '', undefined]) assert.equal(isPage(at), false, String(at));
 });
